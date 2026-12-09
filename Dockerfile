@@ -4,9 +4,9 @@ ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-bookworm-slim
 
 ARG TARGETARCH
-ARG QQ_VERSION=3.2.35-54395
-ARG QQ_CHANNEL=816b3c79
-ARG QQ_BASE_URL=https://qqdl.gtimg.cn/qqfile/QQNT/9.9.37/beta
+ARG QQ_VERSION=3.2.34-53644
+ARG QQ_CHANNEL=M1
+ARG QQ_BASE_URL=https://github.com/SICKCC754/LinuxQQnt/releases/download
 
 ENV DEBIAN_FRONTEND=noninteractive \
     VNC_PASSWD=vncpasswd \
@@ -70,7 +70,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
       *) echo "Unsupported Debian architecture: ${qq_arch}" >&2; exit 1 ;; \
     esac; \
     apt-get update && \
-    aria2c --check-certificate=false -x16 -s16 -o /tmp/linuxqq.deb "${QQ_BASE_URL}/${QQ_CHANNEL}/linuxqq_${QQ_VERSION}_${qq_arch}.deb" && \
+    aria2c --check-certificate=false -x16 -s16 -o /tmp/linuxqq.deb "${QQ_BASE_URL}/${QQ_CHANNEL}/linuxqq_${QQ_VERSION}_${qq_arch}_repacked.deb" && \
     (dpkg -i /tmp/linuxqq.deb || apt-get -f install -y --no-install-recommends) && \
     rm -f /tmp/linuxqq.deb && \
     chmod 777 /opt/QQ && \

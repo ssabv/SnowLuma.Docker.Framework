@@ -42,6 +42,11 @@ chown -R "${SNOWLUMA_UID}:${SNOWLUMA_GID}" \
   "${XDG_RUNTIME_DIR}"
 chmod 700 "${XDG_RUNTIME_DIR}"
 
+# Block QQ hot update: drop downloaded versions, make versions dir read-only
+mkdir -p /app/.config/QQ/versions
+rm -rf /app/.config/QQ/versions/3.*
+chmod 555 /app/.config/QQ/versions
+
 # Docker restart can preserve stale AF_UNIX socket nodes in the container
 # writable layer. Remove them before QQ starts so PID reuse cannot make a dead
 # hook socket look like a live SnowLuma injection.
