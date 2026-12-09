@@ -4,9 +4,9 @@ ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-bookworm-slim
 
 ARG TARGETARCH
-ARG QQ_VERSION=3.2.36-55123
-ARG QQ_CHANNEL=c5991759
-ARG QQ_BASE_URL=https://qqdl.gtimg.cn/qqfile/QQNT/9.9.38/beta
+ARG QQ_VERSION=3.2.35-54395
+ARG QQ_CHANNEL=816b3c79
+ARG QQ_BASE_URL=https://qqdl.gtimg.cn/qqfile/QQNT/9.9.37/beta
 
 ENV DEBIAN_FRONTEND=noninteractive \
     VNC_PASSWD=vncpasswd \
