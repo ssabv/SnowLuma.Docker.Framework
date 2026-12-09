@@ -45,7 +45,7 @@ chmod 700 "${XDG_RUNTIME_DIR}"
 # Block QQ hot update: drop downloaded versions, make versions dir read-only
 mkdir -p /app/.config/QQ/versions
 rm -rf /app/.config/QQ/versions/3.*
-printf '%s\n' '{"baseVersion":"3.2.34-53644","curVersion":"3.2.34-53644","prevVersion":"","onErrorVersions":[],"buildId":"53644","unzipRetryCount":0}' > /app/.config/QQ/versions/config.json
+printf '%s\n' '{"baseVersion":"3.2.28-48517","curVersion":"3.2.28-48517","prevVersion":"","onErrorVersions":[],"buildId":"48517","unzipRetryCount":0}' > /app/.config/QQ/versions/config.json
 chown "${SNOWLUMA_UID}:${SNOWLUMA_GID}" /app/.config/QQ/versions/config.json
 chmod 444 /app/.config/QQ/versions/config.json
 chmod 555 /app/.config/QQ/versions
